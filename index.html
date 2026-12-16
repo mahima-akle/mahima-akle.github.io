@@ -6,19 +6,23 @@
   <title>Mahima Akle | Data Analyst Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --primary: #084F64;
-      --primary-dark: #063948;
-      --accent-teal: #35B6B0;
-      --accent-gold: #C59A4A;
-      --text-heading: #0F172A;
-      --text-body: #334155;
-      --text-muted: #64748B;
-      --border-light: #E2E8F0;
+      --bg-canvas: #FAF6F2;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F2EAE1;
+      --espresso-deep: #3E2723;
+      --mocha-mid: #5D4037;
+      --cocoa-soft: #EFE6DD;
+      --caramel-accent: #C48448;
+      --caramel-soft: #FBF1E6;
+      --ink-heading: #231715;
+      --ink-body: #4A3B38;
+      --ink-muted: #7C6A65;
+      --border-subtle: #E5D9CE;
+      --shadow-soft: 0 10px 30px -10px rgba(62, 39, 35, 0.09);
+      --shadow-hover: 0 20px 40px -12px rgba(62, 39, 35, 0.18);
     }
 
     * {
@@ -29,111 +33,167 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-body);
-      line-height: 1.6;
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-heading);
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
+    h1, h2, h3, .brand-logo {
+      font-family: 'Fraunces', serif;
+      color: var(--ink-heading);
       letter-spacing: -0.02em;
     }
 
-    .brand span {
-      color: var(--accent-gold);
+    /* Floating Glass Navbar */
+    header {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
-    .nav-links {
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.8rem 1.75rem;
       display: flex;
-      gap: 1.75rem;
-      list-style: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(62, 39, 35, 0.06);
     }
 
-    .nav-links a {
+    .brand-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--espresso-deep);
       text-decoration: none;
-      color: var(--text-body);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--caramel-accent);
+      display: inline-block;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--ink-body);
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--primary);
+    .nav-menu a:hover {
+      color: var(--espresso-deep);
     }
 
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, #084F64 0%, #0B6A82 65%, #168792 100%);
-      color: #FFFFFF;
-      padding: 5.5rem 1.5rem;
-      text-align: center;
+    .nav-cta {
+      background: var(--espresso-deep);
+      color: #FFFFFF !important;
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
     }
 
-    .hero-inner {
-      max-width: 820px;
-      margin: 0 auto;
+    .nav-cta:hover {
+      background: var(--mocha-mid);
+      transform: translateY(-1px);
     }
 
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(197, 154, 74, 0.6);
-      color: #FDE68A;
+    /* Editorial Split Hero */
+    .hero-wrapper {
+      max-width: 1120px;
+      margin: 2.5rem auto 1rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 3.5rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(196, 132, 72, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--caramel-soft);
+      border: 1px solid rgba(196, 132, 72, 0.38);
+      color: #8A5322;
       padding: 0.4rem 1rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
       margin-bottom: 1.25rem;
     }
 
-    .hero h1 {
-      color: #FFFFFF;
-      font-size: clamp(2.2rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 1rem;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--caramel-accent);
     }
 
-    .hero p {
-      font-size: 1.125rem;
-      color: #E2E8F0;
-      max-width: 660px;
-      margin: 0 auto 2rem;
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 4vw, 3.15rem);
+      line-height: 1.14;
+      color: var(--espresso-deep);
+      margin-bottom: 1.15rem;
     }
 
-    .hero-buttons {
+    .hero-content h1 span {
+      color: var(--caramel-accent);
+      font-style: italic;
+    }
+
+    .hero-content p {
+      font-size: 1.06rem;
+      color: var(--ink-body);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
@@ -141,144 +201,206 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
+      padding: 0.85rem 1.65rem;
+      border-radius: 12px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: all 0.25s ease;
-      cursor: pointer;
     }
 
-    .btn-primary {
-      background-color: var(--accent-gold);
-      color: #0F172A;
-    }
-
-    .btn-primary:hover {
-      background-color: #D4AA5A;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 1.5px solid rgba(255, 255, 255, 0.6);
+    .btn-espresso {
+      background: var(--espresso-deep);
       color: #FFFFFF;
-      background: transparent;
+      box-shadow: 0 8px 20px rgba(62, 39, 35, 0.22);
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #FFFFFF;
+    .btn-espresso:hover {
+      background: var(--mocha-mid);
       transform: translateY(-2px);
     }
 
-    /* Sections */
+    .btn-latte {
+      background: var(--bg-tint);
+      color: var(--ink-heading);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-latte:hover {
+      background: #E8DDD1;
+      transform: translateY(-2px);
+    }
+
+    /* Bento Snapshot Card in Hero */
+    .hero-bento {
+      background: linear-gradient(155deg, #3E2723 0%, #2B1A17 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      box-shadow: 0 18px 36px rgba(62, 39, 35, 0.24);
+    }
+
+    .bento-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #E7D8C9;
+      opacity: 0.9;
+    }
+
+    .bento-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .bento-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .bento-box strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      color: #F2C088;
+      line-height: 1.2;
+    }
+
+    .bento-box span {
+      font-size: 0.82rem;
+      color: #EFE5DC;
+    }
+
+    .bento-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1rem;
+      font-size: 0.88rem;
+      color: #E7D8C9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Section Styling */
     section {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 4.5rem 1.5rem;
+      padding: 4.5rem 1.25rem;
     }
 
-    .section-header {
-      text-align: center;
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
       margin-bottom: 2.75rem;
     }
 
-    .section-header h2 {
-      font-size: 2rem;
+    .section-kicker {
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--caramel-accent);
+      margin-bottom: 0.35rem;
+      display: block;
     }
 
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
+    .section-top h2 {
+      font-size: 2.15rem;
+      color: var(--espresso-deep);
     }
 
-    .divider {
-      width: 56px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
-      margin: 0.75rem auto 0;
-      border-radius: 2px;
-    }
-
-    /* Filter Tabs */
-    .filter-bar {
+    /* Filter Pills */
+    .filter-group {
       display: flex;
-      justify-content: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
     }
 
     .filter-btn {
-      padding: 0.55rem 1.25rem;
+      padding: 0.55rem 1.2rem;
       border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--text-body);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-body);
+      font-family: 'DM Sans', sans-serif;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .filter-btn:hover {
-      border-color: var(--accent-teal);
-      color: var(--primary);
+      border-color: var(--mocha-mid);
+      color: var(--espresso-deep);
     }
 
     .filter-btn.active {
-      background: var(--primary);
+      background: var(--espresso-deep);
       color: #FFFFFF;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(8, 79, 100, 0.2);
+      border-color: var(--espresso-deep);
     }
 
-    /* Project Cards */
+    /* Project Showcase Cards */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.25rem;
     }
 
     .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       display: flex;
       flex-direction: column;
     }
 
     .project-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(8, 79, 100, 0.12);
-      border-color: var(--accent-teal);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--caramel-accent);
     }
 
     .project-card.hidden {
       display: none;
     }
 
-    .project-thumb {
-      width: 100%;
-      height: 230px;
-      object-fit: contain;
-      padding: 0.6rem;
-      border-bottom: 1px solid var(--border-light);
-      background: #F1F5F9;
+    .preview-frame {
+      background: var(--bg-tint);
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      height: 245px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .banking-banner {
+    .preview-frame img {
       width: 100%;
-      height: 230px;
-      background: linear-gradient(135deg, #1E5B45 0%, #2D8A68 65%, #3CA37C 100%);
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+      background: #FFFFFF;
+    }
+
+    .banking-visual {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4E342E 0%, #6D4C41 60%, #8D6E63 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -286,320 +408,381 @@
       padding: 1.5rem;
       text-align: center;
       color: #FFFFFF;
-      border-bottom: 1px solid var(--border-light);
     }
 
-    .banking-banner .kpi-highlight {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.25rem;
-      font-weight: 800;
-      color: #FDE68A;
+    .banking-visual .big-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #F2C088;
     }
 
-    .banking-banner .kpi-sub {
+    .banking-visual .sub-caption {
       font-size: 0.9rem;
-      color: #ECFDF5;
-      margin-top: 0.25rem;
+      color: #F5EBE1;
+      margin-top: 0.35rem;
     }
 
-    .project-body {
-      padding: 1.65rem;
+    .card-content {
+      padding: 1.85rem;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .tags {
+    .tool-badges {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
 
-    .tag {
+    .badge {
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.25rem 0.7rem;
-      border-radius: 6px;
-      background: #E6F6F5;
-      color: var(--primary);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--cocoa-soft);
+      color: var(--espresso-deep);
     }
 
-    .project-body h3 {
-      font-size: 1.3rem;
-      margin-bottom: 0.65rem;
+    .card-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+      color: var(--ink-heading);
     }
 
-    .project-body p {
+    .card-content p {
       font-size: 0.95rem;
-      color: var(--text-body);
-      margin-bottom: 1.1rem;
+      color: var(--ink-body);
+      margin-bottom: 1.35rem;
     }
 
-    .kpi-pills {
+    .metrics-strip {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1.4rem;
-      background: var(--bg-main);
-      padding: 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.5rem;
     }
 
-    .kpi-item span {
+    .metric-cell span {
       display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
     }
 
-    .kpi-item strong {
-      font-size: 0.95rem;
-      color: var(--primary);
+    .metric-cell strong {
+      font-size: 0.96rem;
+      color: var(--espresso-deep);
     }
 
-    .card-actions {
+    .card-links {
       margin-top: auto;
       display: flex;
       gap: 0.75rem;
     }
 
-    .btn-card {
+    .link-btn {
       flex: 1;
       text-align: center;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.2s;
     }
 
-    .btn-card-primary {
-      background: var(--primary);
+    .link-btn-fill {
+      background: var(--espresso-deep);
       color: #FFFFFF;
     }
 
-    .btn-card-primary:hover {
-      background: var(--primary-dark);
+    .link-btn-fill:hover {
+      background: var(--mocha-mid);
     }
 
-    .btn-card-secondary {
-      border: 1px solid var(--primary);
-      color: var(--primary);
+    .link-btn-ghost {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--ink-heading);
     }
 
-    .btn-card-secondary:hover {
-      background: #F0F9FA;
+    .link-btn-ghost:hover {
+      border-color: var(--espresso-deep);
+      color: var(--espresso-deep);
     }
 
-    /* Skills & Credentials */
-    .skills-grid {
+    /* Skills Bento Grid */
+    .skills-bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 1.5rem;
     }
 
-    .skill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-top: 4px solid var(--accent-teal);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    .skill-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease;
     }
 
-    .skill-card.gold-top {
-      border-top-color: var(--accent-gold);
+    .skill-tile:hover {
+      transform: translateY(-4px);
     }
 
-    .skill-card h3 {
-      font-size: 1.1rem;
-      color: var(--primary);
-      margin-bottom: 0.75rem;
+    .skill-tile.featured {
+      background: var(--caramel-soft);
+      border-color: rgba(196, 132, 72, 0.45);
     }
 
-    .skill-card ul {
+    .skill-tile h3 {
+      font-size: 1.18rem;
+      color: var(--espresso-deep);
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .skill-tile ul {
       list-style: none;
-      font-size: 0.92rem;
-      color: var(--text-body);
     }
 
-    .skill-card li {
-      padding: 0.3rem 0;
+    .skill-tile li {
+      font-size: 0.93rem;
+      padding: 0.35rem 0;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
-    .skill-card li::before {
-      content: "•";
-      color: var(--accent-gold);
-      font-weight: bold;
-      font-size: 1.2rem;
+    .skill-tile li::before {
+      content: "✦";
+      color: var(--caramel-accent);
+      font-size: 0.8rem;
     }
 
-    /* Footer */
+    /* Contact Footer */
+    .footer-wrapper {
+      max-width: 1120px;
+      margin: 1rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
     footer {
-      background: var(--primary);
-      color: #E2E8F0;
+      background: var(--espresso-deep);
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 3.5rem 2rem;
       text-align: center;
-      padding: 3rem 1.5rem;
-      margin-top: 2rem;
     }
 
     footer h2 {
       color: #FFFFFF;
-      font-size: 1.65rem;
-      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
     }
 
     footer p {
-      color: #CBD5E1;
-      margin-bottom: 1.5rem;
+      color: #E7D8C9;
+      max-width: 520px;
+      margin: 0 auto 2rem;
     }
 
-    .footer-links {
+    .social-row {
       display: flex;
       justify-content: center;
-      gap: 1.25rem;
+      gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
     }
 
-    .footer-links a {
+    .social-pill {
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 600;
-      padding: 0.6rem 1.25rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      transition: background 0.2s;
+      font-size: 0.92rem;
+      transition: all 0.2s;
     }
 
-    .footer-links a:hover {
-      background: var(--accent-gold);
-      color: #0F172A;
+    .social-pill:hover {
+      background: var(--caramel-accent);
+      color: #231715;
+      border-color: var(--caramel-accent);
     }
 
-    .copyright {
-      font-size: 0.85rem;
-      color: #94A3B8;
+    .footer-note {
+      font-size: 0.84rem;
+      color: #BCA99E;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 2.25rem;
+      }
+      .nav-menu {
+        gap: 1.1rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Floating Navigation -->
   <header>
-    <div class="nav-container">
-      <a href="#" class="brand">Mahima<span>.</span>Analytics</a>
-      <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills & Education</a></li>
-        <li><a href="#contact">Contact</a></li>
+    <nav class="nav-pill">
+      <a href="#" class="brand-logo">Mahima Akle<span class="brand-dot"></span></a>
+      <ul class="nav-menu">
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#skills">Expertise</a></li>
+        <li><a href="#contact" class="nav-cta">Connect</a></li>
       </ul>
-    </div>
+    </nav>
   </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-inner">
-      <span class="hero-badge">MCA Graduate (2026) &bull; Data Analyst</span>
-      <h1>Turning Complex Data into Clear, Visual Decisions</h1>
-      <p>
-        Hi, I'm <strong>Mahima Akle</strong> from Bhopal, India. I specialize in end-to-end data cleaning, relational SQL querying, Python exploratory analysis, and executive Power BI &amp; Excel reporting.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">Explore Dashboards</a>
-        <a href="https://github.com/mahima-akle" target="_blank" class="btn btn-outline">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/mahima-akle-5b6b59365" target="_blank" class="btn btn-outline">LinkedIn</a>
+  <!-- Editorial Split Hero -->
+  <div class="hero-wrapper">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          MCA Graduate (2026) &bull; Open to Data Analyst Roles
+        </div>
+        <h1>Crafting Clear Insights from <span>Complex Data</span></h1>
+        <p>
+          Hi, I'm <strong>Mahima Akle</strong> from Bhopal, India. I turn raw datasets into decision-ready stories using PostgreSQL, Python, Microsoft Excel, and interactive Power BI dashboards.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-espresso">Explore Projects</a>
+          <a href="https://github.com/mahima-akle" target="_blank" class="btn btn-latte">GitHub (@mahima-akle)</a>
+        </div>
       </div>
+
+      <!-- Analytics Snapshot Bento -->
+      <aside class="hero-bento">
+        <span class="bento-label">Portfolio Highlights</span>
+        <div class="bento-stat-row">
+          <div class="bento-box">
+            <strong>1.26M+</strong>
+            <span>Banking Records Analyzed</span>
+          </div>
+          <div class="bento-box">
+            <strong>1,351</strong>
+            <span>Amazon SKUs Evaluated</span>
+          </div>
+          <div class="bento-box">
+            <strong>9 SQL</strong>
+            <span>Relational Analysis Scripts</span>
+          </div>
+          <div class="bento-box">
+            <strong>3 Certs</strong>
+            <span>Analytics &amp; Power BI</span>
+          </div>
+        </div>
+        <div class="bento-footer">
+          <span>Bhopal, Madhya Pradesh</span>
+          <span>SQL &bull; Python &bull; Power BI &bull; Excel</span>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <!-- Projects Section -->
+  <!-- Featured Projects -->
   <section id="projects">
-    <div class="section-header">
-      <h2>Featured Analytics Projects</h2>
-      <p>Filter projects by toolset to explore dashboards, SQL scripts, notebooks, and documentation.</p>
-      <div class="divider"></div>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Projects</button>
-      <button class="filter-btn" data-filter="powerbi">Power BI</button>
-      <button class="filter-btn" data-filter="sql-python">SQL &amp; Python</button>
-      <button class="filter-btn" data-filter="excel">Microsoft Excel</button>
+    <div class="section-top">
+      <div>
+        <span class="section-kicker">Selected Case Studies</span>
+        <h2>Data Analytics Projects</h2>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="powerbi">Power BI</button>
+        <button class="filter-btn" data-filter="sql-python">SQL &amp; Python</button>
+        <button class="filter-btn" data-filter="excel">Excel</button>
+      </div>
     </div>
 
     <div class="projects-grid">
 
       <!-- Project 1: Amazon Product Analysis -->
       <article class="project-card" data-category="powerbi excel">
-        <img
-          src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
-          alt="Amazon Product Analysis Power BI Dashboard"
-          class="project-thumb"
-        />
-        <div class="project-body">
-          <div class="tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">Microsoft Excel</span>
-            <span class="tag">Power Query</span>
-            <span class="tag">Data Cleaning</span>
+        <div class="preview-frame">
+          <img
+            src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
+            alt="Amazon Product Analysis Power BI Dashboard"
+          />
+        </div>
+        <div class="card-content">
+          <div class="tool-badges">
+            <span class="badge">Power BI</span>
+            <span class="badge">Microsoft Excel</span>
+            <span class="badge">Power Query</span>
+            <span class="badge">Pivot Analysis</span>
           </div>
           <h3>Amazon Product Analysis Dashboard</h3>
           <p>
-            End-to-end retail analysis of 1,351 Amazon products across categories, pricing tiers, discount strategies, and customer ratings—using Microsoft Excel for data cleaning and pivot summaries, and Power BI for the interactive dashboard.
+            Evaluated 1,351 Amazon products across categories, pricing tiers, discount strategies, and ratings—using Microsoft Excel for data cleaning and pivot summaries, and Power BI for the interactive dashboard.
           </p>
-          <div class="kpi-pills">
-            <div class="kpi-item">
-              <span>Products Analyzed</span>
-              <strong>1,351 SKUs</strong>
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <span>Catalog Size</span>
+              <strong>1,351 Products</strong>
             </div>
-            <div class="kpi-item">
+            <div class="metric-cell">
               <span>Avg. Discount &amp; Rating</span>
               <strong>47.7% &bull; 4.1 &#9733;</strong>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://github.com/mahima-akle/Amazon-Product-Analysis" target="_blank" class="btn-card btn-card-primary">GitHub Repo</a>
-            <a href="https://github.com/mahima-akle/Amazon-Product-Analysis/blob/main/Power%20BI/Amazon-Product-Analysis_documentation.pdf" target="_blank" class="btn-card btn-card-secondary">Documentation PDF</a>
+          <div class="card-links">
+            <a href="https://github.com/mahima-akle/Amazon-Product-Analysis" target="_blank" class="link-btn link-btn-fill">GitHub Repo</a>
+            <a href="https://github.com/mahima-akle/Amazon-Product-Analysis/blob/main/Power%20BI/Amazon-Product-Analysis_documentation.pdf" target="_blank" class="link-btn link-btn-ghost">Documentation</a>
           </div>
         </div>
       </article>
 
       <!-- Project 2: Banking Analytics -->
       <article class="project-card" data-category="powerbi sql-python">
-        <div class="banking-banner">
-          <span class="kpi-highlight">$5.00 Billion</span>
-          <span class="kpi-sub">Total Transaction Value Across 1.26M+ Banking Records</span>
+        <div class="preview-frame">
+          <div class="banking-visual">
+            <span class="big-num">$5.00 Billion</span>
+            <span class="sub-caption">Total Transaction Value Across 1.26M+ Records</span>
+          </div>
         </div>
-        <div class="project-body">
-          <div class="tags">
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Python (Pandas)</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">6-Page Report</span>
+        <div class="card-content">
+          <div class="tool-badges">
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">Python (Pandas)</span>
+            <span class="badge">Power BI</span>
+            <span class="badge">6-Page Report</span>
           </div>
           <h3>Enterprise Banking Analytics</h3>
           <p>
-            Multi-table relational analytics across 7 banking tables using 9 PostgreSQL scripts, Python EDA in Google Colab, and a 6-page interactive Power BI dashboard uncovering transaction and loan trends.
+            Multi-table relational analysis across 7 banking tables using 9 PostgreSQL scripts, Python EDA in Google Colab, and a 6-page interactive Power BI report uncovering loan and transaction peaks.
           </p>
-          <div class="kpi-pills">
-            <div class="kpi-item">
-              <span>Dataset Scale</span>
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <span>Dataset Volume</span>
               <strong>1.26M Records</strong>
             </div>
-            <div class="kpi-item">
-              <span>Peak Performance</span>
+            <div class="metric-cell">
+              <span>Peak Activity</span>
               <strong>2024 &bull; August</strong>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://github.com/mahima-akle/Banking-Analytics" target="_blank" class="btn-card btn-card-primary">GitHub Repo</a>
-            <a href="https://github.com/mahima-akle/Banking-Analytics/tree/main/SQL" target="_blank" class="btn-card btn-card-secondary">SQL Scripts</a>
+          <div class="card-links">
+            <a href="https://github.com/mahima-akle/Banking-Analytics" target="_blank" class="link-btn link-btn-fill">GitHub Repo</a>
+            <a href="https://github.com/mahima-akle/Banking-Analytics/tree/main/SQL" target="_blank" class="link-btn link-btn-ghost">SQL Scripts</a>
           </div>
         </div>
       </article>
@@ -607,46 +790,47 @@
     </div>
   </section>
 
-  <!-- Skills & Education -->
+  <!-- Skills & Credentials -->
   <section id="skills">
-    <div class="section-header">
-      <h2>Technical Stack &amp; Credentials</h2>
-      <p>Core analytical tools, programming libraries, and academic qualifications.</p>
-      <div class="divider"></div>
+    <div class="section-top">
+      <div>
+        <span class="section-kicker">Capabilities &amp; Background</span>
+        <h2>Technical Stack &amp; Credentials</h2>
+      </div>
     </div>
 
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>BI &amp; Visualization</h3>
+    <div class="skills-bento">
+      <div class="skill-tile">
+        <h3>BI &amp; Reporting</h3>
         <ul>
           <li>Power BI Desktop &amp; Power Query</li>
           <li>Interactive Slicers &amp; KPI Cards</li>
           <li>Excel Pivot Tables &amp; Charts</li>
-          <li>Category &amp; Pricing Visuals</li>
+          <li>Executive Visual Storytelling</li>
         </ul>
       </div>
 
-      <div class="skill-card">
+      <div class="skill-tile">
         <h3>Databases &amp; SQL</h3>
         <ul>
           <li>PostgreSQL Querying</li>
           <li>Multi-Table Joins &amp; CTEs</li>
-          <li>Schema &amp; Table Design</li>
+          <li>Schema &amp; Table Verification</li>
           <li>Aggregations &amp; Window Functions</li>
         </ul>
       </div>
 
-      <div class="skill-card">
-        <h3>Python &amp; Data Wrangling</h3>
+      <div class="skill-tile">
+        <h3>Python &amp; EDA</h3>
         <ul>
           <li>Pandas &amp; NumPy</li>
           <li>Matplotlib &amp; Seaborn</li>
-          <li>Exploratory Data Analysis (EDA)</li>
-          <li>Google Colab Workflows</li>
+          <li>Exploratory Data Analysis</li>
+          <li>Google Colab Notebooks</li>
         </ul>
       </div>
 
-      <div class="skill-card gold-top">
+      <div class="skill-tile featured">
         <h3>Education &amp; Certificates</h3>
         <ul>
           <li>Master of Computer Applications (MCA, 2026)</li>
@@ -659,31 +843,32 @@
   </section>
 
   <!-- Footer -->
-  <footer id="contact">
-    <h2>Let's Connect</h2>
-    <p>Open to Data Analyst roles, internships, and collaborative analytics projects.</p>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/mahima-akle-5b6b59365" target="_blank">LinkedIn Profile</a>
-      <a href="https://github.com/mahima-akle" target="_blank">GitHub (@mahima-akle)</a>
-    </div>
-    <div class="copyright">&copy; 2026 Mahima Akle &bull; Built with HTML, CSS &amp; JavaScript</div>
-  </footer>
+  <div class="footer-wrapper" id="contact">
+    <footer>
+      <h2>Let's Build Data-Driven Solutions</h2>
+      <p>Available for entry-level Data Analyst roles, internships, and analytics collaborations.</p>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/mahima-akle-5b6b59365" target="_blank" class="social-pill">LinkedIn Profile</a>
+        <a href="https://github.com/mahima-akle" target="_blank" class="social-pill">GitHub (@mahima-akle)</a>
+      </div>
+      <div class="footer-note">&copy; 2026 Mahima Akle &bull; Designed &amp; Built for GitHub Pages</div>
+    </footer>
+  </div>
 
-  <!-- Interactive Filtering Script -->
+  <!-- Filter Script -->
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.getAttribute('data-filter');
 
-        const filter = btn.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-          const categories = card.getAttribute('data-category');
-          if (filter === 'all' || categories.includes(filter)) {
+        cards.forEach(card => {
+          const tags = card.getAttribute('data-category');
+          if (filter === 'all' || tags.includes(filter)) {
             card.classList.remove('hidden');
           } else {
             card.classList.add('hidden');
