@@ -125,7 +125,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 4.5rem 0 2.5rem;
       display: grid;
       grid-template-columns: 1.2fr 0.85fr;
       gap: 3rem;
@@ -163,7 +163,6 @@
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
     }
 
     .btn {
@@ -196,50 +195,23 @@
       color: var(--cognac);
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.9rem;
-    }
-
-    .kpi-card {
-      background: var(--bg-sand);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 1rem 0.9rem;
-    }
-
-    .kpi-card strong {
-      display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      color: var(--espresso);
-      line-height: 1.2;
-    }
-
-    .kpi-card span {
-      font-size: 0.76rem;
-      color: var(--taupe);
-      display: block;
-      margin-top: 0.2rem;
-    }
-
-    /* Hero Portrait Frame */
+    /* Hero Portrait Frame + Floating Cards */
     .portrait-wrap {
       position: relative;
       display: flex;
       justify-content: center;
+      padding: 0.5rem 1rem 1rem;
     }
 
     .portrait-frame {
       width: 100%;
-      max-width: 390px;
+      max-width: 375px;
       aspect-ratio: 4 / 5;
       background: var(--bg-sand);
       border: 1px solid var(--border-warm);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(36, 22, 14, 0.12);
+      box-shadow: 0 22px 48px rgba(36, 22, 14, 0.14);
     }
 
     .portrait-frame img {
@@ -252,9 +224,10 @@
 
     .floating-badge {
       position: absolute;
-      bottom: 22px;
+      bottom: 18px;
       left: 0;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-warm);
       border-radius: 12px;
       padding: 0.75rem 1.15rem;
@@ -263,25 +236,97 @@
 
     .floating-badge small {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--taupe-light);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .floating-badge strong {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--cognac);
+    }
+
+    .floating-stat {
+      position: absolute;
+      top: 24px;
+      right: 0;
+      background: var(--espresso);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.7rem 1.05rem;
+      box-shadow: 0 14px 28px rgba(36, 22, 14, 0.18);
+      text-align: center;
+    }
+
+    .floating-stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #F2D2A9;
+      line-height: 1.1;
+    }
+
+    .floating-stat span {
+      font-size: 0.68rem;
+      color: #F2EBE1;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Dashboard-Style KPI Metrics Bar */
+    .metrics-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 1.5rem 2rem;
+      margin: 1rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      box-shadow: 0 10px 28px rgba(36, 22, 14, 0.05);
+    }
+
+    .metric-item {
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--cognac);
+    }
+
+    .metric-item:first-child {
+      border-left-color: var(--espresso);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+
+    .metric-item span {
+      font-size: 0.82rem;
+      color: var(--taupe-light);
+      font-weight: 500;
     }
 
     /* Section Headers */
     section {
-      padding: 4.5rem 0;
+      padding: 4rem 0;
+    }
+
+    .section-head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-head {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-tag {
@@ -294,9 +339,41 @@
       margin-bottom: 0.4rem;
     }
 
-    .section-head h2 {
+    .section-head h2,
+    .section-head-flex h2 {
       font-size: 2.15rem;
       color: var(--espresso);
+    }
+
+    /* Interactive Project Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-sand);
+      color: var(--espresso);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--cognac);
+      color: var(--cognac);
+    }
+
+    .filter-btn.active {
+      background: var(--cognac);
+      color: #FFFFFF;
+      border-color: var(--cognac);
     }
 
     /* Technical Stack */
@@ -346,6 +423,10 @@
       flex-direction: column;
       box-shadow: 0 8px 24px rgba(36, 22, 14, 0.05);
       transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .project-card.hidden {
+      display: none;
     }
 
     .project-card:hover {
@@ -461,11 +542,12 @@
       color: var(--cognac);
     }
 
-    /* 5-Step Process */
+    /* Connected 5-Step Process Timeline */
     .process-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.15rem;
+      position: relative;
     }
 
     .step-card {
@@ -473,6 +555,19 @@
       border: 1px solid var(--border-warm);
       border-radius: 14px;
       padding: 1.35rem;
+      position: relative;
+    }
+
+    .step-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -0.9rem;
+      transform: translateY(-50%);
+      color: var(--cognac);
+      font-weight: 700;
+      font-size: 1.1rem;
+      z-index: 2;
     }
 
     .step-num {
@@ -544,11 +639,20 @@
       font-size: 0.92rem;
     }
 
+    @media (max-width: 960px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step-card:not(:last-child)::after {
+        display: none;
+      }
+    }
+
     @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
       }
-      .kpi-grid {
+      .metrics-bar {
         grid-template-columns: repeat(2, 1fr);
       }
       .nav-links {
@@ -590,27 +694,13 @@
           <a href="#projects" class="btn btn-primary">View My Projects &rarr;</a>
           <a href="https://github.com/mahima-akle" target="_blank" class="btn btn-outline">GitHub Profile</a>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <strong>1.26M+</strong>
-            <span>Records Analyzed</span>
-          </div>
-          <div class="kpi-card">
-            <strong>1,351</strong>
-            <span>Amazon Products</span>
-          </div>
-          <div class="kpi-card">
-            <strong>9 SQL</strong>
-            <span>Query Scripts</span>
-          </div>
-          <div class="kpi-card">
-            <strong>3 Certs</strong>
-            <span>Analytics &amp; BI</span>
-          </div>
-        </div>
       </div>
 
       <div class="portrait-wrap">
+        <div class="floating-stat">
+          <strong>1.26M+</strong>
+          <span>Records Analyzed</span>
+        </div>
         <div class="portrait-frame">
           <img src="profile.jpg" alt="Mahima Akle - Data Analyst" />
         </div>
@@ -618,6 +708,26 @@
           <small>Core Focus</small>
           <strong>SQL &bull; Python &bull; Power BI</strong>
         </div>
+      </div>
+    </div>
+
+    <!-- Dashboard-Style Horizontal KPI Bar -->
+    <div class="metrics-bar">
+      <div class="metric-item">
+        <strong>1.26M+</strong>
+        <span>Banking Records Analyzed</span>
+      </div>
+      <div class="metric-item">
+        <strong>1,351</strong>
+        <span>Amazon Products Evaluated</span>
+      </div>
+      <div class="metric-item">
+        <strong>9 SQL</strong>
+        <span>Relational Query Scripts</span>
+      </div>
+      <div class="metric-item">
+        <strong>3 Certs</strong>
+        <span>Analytics &amp; Power BI</span>
       </div>
     </div>
 
@@ -649,13 +759,22 @@
 
     <!-- Featured Data Projects -->
     <section id="projects">
-      <div class="section-head">
-        <span class="section-tag">Selected Work</span>
-        <h2>Featured Data Projects</h2>
+      <div class="section-head-flex">
+        <div>
+          <span class="section-tag">Selected Work</span>
+          <h2>Featured Data Projects</h2>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="powerbi">Power BI</button>
+          <button class="filter-btn" data-filter="sql-python">SQL &amp; Python</button>
+          <button class="filter-btn" data-filter="excel">Excel</button>
+        </div>
       </div>
+
       <div class="projects-grid">
 
-        <article class="project-card">
+        <article class="project-card" data-category="powerbi excel">
           <div class="thumb-box">
             <img
               src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
@@ -675,7 +794,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="powerbi sql-python">
           <div class="thumb-box">
             <div class="banking-cover">
               <strong>$5.00 Billion</strong>
@@ -698,7 +817,7 @@
       </div>
     </section>
 
-    <!-- 5-Step Data Analytics Process -->
+    <!-- Connected 5-Step Data Analytics Process -->
     <section id="process">
       <div class="section-head">
         <span class="section-tag">How I Work</span>
@@ -744,6 +863,29 @@
     </div>
 
   </main>
+
+  <!-- Project Filter Script -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
