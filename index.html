@@ -21,12 +21,7 @@
       --amber: #B87C4C;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -60,45 +55,13 @@
       align-items: center;
     }
 
-    .brand {
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-    }
+    .brand { text-decoration: none; display: flex; flex-direction: column; }
+    .logo-name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; color: var(--espresso); line-height: 1.2; }
+    .logo-role { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cognac); font-weight: 600; }
 
-    .logo-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--espresso);
-      line-height: 1.2;
-    }
-
-    .logo-role {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--cognac);
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--taupe);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cognac);
-    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--taupe); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cognac); }
 
     .btn-resume {
       background: var(--cognac);
@@ -110,18 +73,9 @@
       font-weight: 600;
       transition: background 0.2s, transform 0.2s;
     }
+    .btn-resume:hover { background: var(--cognac-hover); transform: translateY(-1px); }
 
-    .btn-resume:hover {
-      background: var(--cognac-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Container */
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* Hero Section */
     .hero {
@@ -145,64 +99,18 @@
       letter-spacing: 0.03em;
     }
 
-    .hero h1 {
-      font-size: clamp(2.35rem, 4.5vw, 3.35rem);
-      line-height: 1.15;
-      margin-bottom: 1.15rem;
-      color: var(--espresso);
-    }
+    .hero h1 { font-size: clamp(2.35rem, 4.5vw, 3.35rem); line-height: 1.15; margin-bottom: 1.15rem; color: var(--espresso); }
+    .hero p { font-size: 1.05rem; color: var(--taupe); max-width: 540px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--taupe);
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.85rem 1.6rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--cognac);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--cognac-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 1.5px solid var(--border-warm);
-      color: var(--espresso);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--cognac);
-      color: var(--cognac);
-    }
+    .btn { padding: 0.85rem 1.6rem; border-radius: 8px; font-weight: 600; font-size: 0.94rem; text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: none; }
+    .btn-primary { background: var(--cognac); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--cognac-hover); transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid var(--border-warm); color: var(--espresso); background: transparent; }
+    .btn-outline:hover { border-color: var(--cognac); color: var(--cognac); }
 
     /* Hero Portrait Frame + Floating Cards */
-    .portrait-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      padding: 0.5rem 1rem 1rem;
-    }
-
+    .portrait-wrap { position: relative; display: flex; justify-content: center; padding: 0.5rem 1rem 1rem; }
     .portrait-frame {
       width: 100%;
       max-width: 375px;
@@ -213,69 +121,27 @@
       overflow: hidden;
       box-shadow: 0 22px 48px rgba(36, 22, 14, 0.14);
     }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
     .floating-badge {
-      position: absolute;
-      bottom: 18px;
-      left: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 0.75rem 1.15rem;
-      box-shadow: 0 12px 28px rgba(36, 22, 14, 0.12);
+      position: absolute; bottom: 18px; left: 0;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-warm); border-radius: 12px;
+      padding: 0.75rem 1.15rem; box-shadow: 0 12px 28px rgba(36, 22, 14, 0.12);
     }
-
-    .floating-badge small {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--taupe-light);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .floating-badge strong {
-      font-size: 0.94rem;
-      color: var(--cognac);
-    }
+    .floating-badge small { display: block; font-size: 0.68rem; color: var(--taupe-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .floating-badge strong { font-size: 0.94rem; color: var(--cognac); }
 
     .floating-stat {
-      position: absolute;
-      top: 24px;
-      right: 0;
-      background: var(--espresso);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 0.7rem 1.05rem;
-      box-shadow: 0 14px 28px rgba(36, 22, 14, 0.18);
-      text-align: center;
+      position: absolute; top: 24px; right: 0;
+      background: var(--espresso); color: #FFFFFF;
+      border-radius: 12px; padding: 0.7rem 1.05rem;
+      box-shadow: 0 14px 28px rgba(36, 22, 14, 0.18); text-align: center;
     }
+    .floating-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #F2D2A9; line-height: 1.1; }
+    .floating-stat span { font-size: 0.68rem; color: #F2EBE1; text-transform: uppercase; letter-spacing: 0.06em; }
 
-    .floating-stat strong {
-      display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: #F2D2A9;
-      line-height: 1.1;
-    }
-
-    .floating-stat span {
-      font-size: 0.68rem;
-      color: #F2EBE1;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* Dashboard-Style KPI Metrics Bar */
+    /* Horizontal KPI Strip */
     .metrics-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
@@ -287,377 +153,196 @@
       gap: 1.5rem;
       box-shadow: 0 10px 28px rgba(36, 22, 14, 0.05);
     }
+    .metric-item { padding-left: 1.25rem; border-left: 3px solid var(--cognac); }
+    .metric-item:first-child { border-left-color: var(--espresso); }
+    .metric-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--espresso); line-height: 1.15; }
+    .metric-item span { font-size: 0.82rem; color: var(--taupe-light); font-weight: 500; }
 
-    .metric-item {
-      padding-left: 1.25rem;
-      border-left: 3px solid var(--cognac);
-    }
+    /* Sections */
+    section { padding: 4rem 0; }
+    .section-head-flex { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 2.25rem; }
+    .section-head { margin-bottom: 2.25rem; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cognac); font-weight: 700; display: block; margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-flex h2 { font-size: 2.15rem; color: var(--espresso); }
 
-    .metric-item:first-child {
-      border-left-color: var(--espresso);
-    }
-
-    .metric-item strong {
-      display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      color: var(--espresso);
-      line-height: 1.15;
-    }
-
-    .metric-item span {
-      font-size: 0.82rem;
-      color: var(--taupe-light);
-      font-weight: 500;
-    }
-
-    /* Section Headers */
-    section {
-      padding: 4rem 0;
-    }
-
-    .section-head-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .section-head {
-      margin-bottom: 2.25rem;
-    }
-
-    .section-tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--cognac);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-head h2,
-    .section-head-flex h2 {
-      font-size: 2.15rem;
-      color: var(--espresso);
-    }
-
-    /* Interactive Project Filter Pills */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    /* Filter Pills */
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .filter-btn {
-      padding: 0.5rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-warm);
-      background: var(--bg-sand);
-      color: var(--espresso);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 0.5rem 1.15rem; border-radius: 999px;
+      border: 1px solid var(--border-warm); background: var(--bg-sand);
+      color: var(--espresso); font-family: 'Inter', sans-serif;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
     }
+    .filter-btn:hover { border-color: var(--cognac); color: var(--cognac); }
+    .filter-btn.active { background: var(--cognac); color: #FFFFFF; border-color: var(--cognac); }
 
-    .filter-btn:hover {
-      border-color: var(--cognac);
-      color: var(--cognac);
-    }
-
-    .filter-btn.active {
-      background: var(--cognac);
-      color: #FFFFFF;
-      border-color: var(--cognac);
-    }
-
-    /* Technical Stack */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-box {
-      background: var(--bg-sand);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .skill-box:hover {
-      transform: translateY(-3px);
-      border-color: var(--amber);
-    }
-
-    .skill-box h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.4rem;
-      color: var(--espresso);
-    }
-
-    .skill-box p {
-      font-size: 0.9rem;
-      color: var(--taupe);
-    }
+    /* Technical Stack - 4 balanced columns */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .skill-box { background: var(--bg-sand); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s; }
+    .skill-box:hover { transform: translateY(-3px); border-color: var(--amber); }
+    .skill-box h3 { font-size: 1.12rem; margin-bottom: 0.4rem; color: var(--espresso); }
+    .skill-box p { font-size: 0.88rem; color: var(--taupe); }
 
     /* Featured Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 2rem;
-    }
-
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
     .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 8px 24px rgba(36, 22, 14, 0.05);
-      transition: transform 0.25s, border-color 0.25s;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: pointer;
     }
-
-    .project-card.hidden {
-      display: none;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--cognac);
-    }
+    .project-card.hidden { display: none; }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--cognac); box-shadow: 0 14px 32px rgba(36, 22, 14, 0.1); }
 
     .thumb-box {
-      background: var(--bg-sand);
-      border-bottom: 1px solid var(--border-warm);
-      padding: 1rem;
-      height: 235px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--bg-sand); border-bottom: 1px solid var(--border-warm);
+      padding: 1rem; height: 240px; display: flex; align-items: center; justify-content: center;
+      position: relative;
     }
-
-    .thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #FFFFFF;
+    .thumb-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; background: #FFFFFF; }
+    .thumb-hint {
+      position: absolute; bottom: 14px; right: 14px;
+      background: rgba(36, 22, 14, 0.82); color: #FAF7F2;
+      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px;
+      opacity: 0.92;
     }
 
     .banking-cover {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
+      width: 100%; height: 100%; border-radius: 12px;
       background: linear-gradient(135deg, #24160E 0%, #543422 65%, #965732 100%);
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 1.5rem;
+      color: #FFFFFF; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; padding: 1.5rem;
     }
+    .banking-cover strong { font-family: 'Playfair Display', serif; font-size: 2.3rem; color: #F2D2A9; }
+    .banking-cover span { font-size: 0.88rem; color: #F2EBE1; margin-top: 0.3rem; }
 
-    .banking-cover strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      color: #F2D2A9;
-    }
-
-    .banking-cover span {
-      font-size: 0.88rem;
-      color: #F2EBE1;
-      margin-top: 0.3rem;
-    }
-
-    .project-body {
-      padding: 1.65rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cognac);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-body h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-body p {
-      font-size: 0.94rem;
-      color: var(--taupe);
-      margin-bottom: 1.4rem;
-    }
-
-    .project-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 0.75rem;
-    }
+    .project-body { padding: 1.65rem; flex: 1; display: flex; flex-direction: column; }
+    .project-tag { font-size: 0.78rem; font-weight: 600; color: var(--cognac); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+    .project-body h3 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+    .project-body p { font-size: 0.94rem; color: var(--taupe); margin-bottom: 1.4rem; }
+    .project-actions { margin-top: auto; display: flex; gap: 0.75rem; }
 
     .card-btn {
-      flex: 1;
-      text-align: center;
-      padding: 0.68rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
+      flex: 1; text-align: center; padding: 0.68rem 1rem; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: all 0.2s;
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
     }
+    .card-btn-fill { background: var(--cognac); color: #FFFFFF; }
+    .card-btn-fill:hover { background: var(--cognac-hover); }
+    .card-btn-outline { border: 1px solid var(--border-warm); color: var(--espresso); background: var(--bg-cream); }
+    .card-btn-outline:hover { border-color: var(--cognac); color: var(--cognac); }
 
-    .card-btn-fill {
-      background: var(--cognac);
-      color: #FFFFFF;
-    }
-
-    .card-btn-fill:hover {
-      background: var(--cognac-hover);
-    }
-
-    .card-btn-outline {
-      border: 1px solid var(--border-warm);
-      color: var(--espresso);
-      background: var(--bg-cream);
-    }
-
-    .card-btn-outline:hover {
-      border-color: var(--cognac);
-      color: var(--cognac);
-    }
-
-    /* Connected 5-Step Process Timeline */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1.15rem;
-      position: relative;
-    }
-
-    .step-card {
-      background: var(--bg-sand);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
-      padding: 1.35rem;
-      position: relative;
-    }
-
+    /* Connected 5-Step Process */
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.15rem; position: relative; }
+    .step-card { background: var(--bg-sand); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.35rem; position: relative; }
     .step-card:not(:last-child)::after {
-      content: "→";
-      position: absolute;
-      top: 50%;
-      right: -0.9rem;
-      transform: translateY(-50%);
-      color: var(--cognac);
-      font-weight: 700;
-      font-size: 1.1rem;
-      z-index: 2;
+      content: "→"; position: absolute; top: 50%; right: -0.9rem; transform: translateY(-50%);
+      color: var(--cognac); font-weight: 700; font-size: 1.1rem; z-index: 2;
     }
-
-    .step-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--cognac);
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-      display: block;
-    }
-
-    .step-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
-      color: var(--espresso);
-    }
-
-    .step-card p {
-      font-size: 0.84rem;
-      color: var(--taupe);
-    }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cognac); font-weight: 700; margin-bottom: 0.45rem; display: block; }
+    .step-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--espresso); }
+    .step-card p { font-size: 0.84rem; color: var(--taupe); }
 
     /* Footer CTA Banner */
     .footer-banner {
-      background: var(--cognac);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 3.5rem 2rem;
-      text-align: center;
-      margin-bottom: 3rem;
+      background: var(--cognac); color: #FFFFFF;
+      border-radius: 22px; padding: 3.5rem 2rem; text-align: center; margin-bottom: 3rem;
+    }
+    .footer-banner h2 { color: #FFFFFF; font-size: 2rem; margin-bottom: 0.75rem; }
+    .footer-banner p { color: #F8EFE6; max-width: 520px; margin: 0 auto 2rem; }
+    .footer-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-white { background: #FFFFFF; color: var(--espresso); padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .btn-white-outline { border: 1.5px solid rgba(255, 255, 255, 0.75); color: #FFFFFF; padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+
+    /* Case Study Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(36, 22, 14, 0.72); backdrop-filter: blur(6px);
+      padding: 1.5rem; overflow-y: auto; align-items: flex-start; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-cream); border: 1px solid var(--border-warm);
+      border-radius: 20px; max-width: 980px; width: 100%;
+      margin: auto; overflow: hidden; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-header {
+      padding: 1.35rem 1.75rem; background: var(--bg-card);
+      border-bottom: 1px solid var(--border-warm);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .modal-header h2 { font-size: 1.45rem; color: var(--espresso); }
+    .modal-close {
+      background: var(--bg-sand); border: 1px solid var(--border-warm);
+      color: var(--espresso); width: 36px; height: 36px; border-radius: 50%;
+      font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--cognac); color: #FFFFFF; border-color: var(--cognac); }
+
+    .modal-body { padding: 1.75rem; }
+
+    /* Modal Gallery */
+    .gallery-stage {
+      background: var(--bg-sand); border: 1px solid var(--border-warm);
+      border-radius: 14px; padding: 1rem; position: relative;
+      display: flex; align-items: center; justify-content: center; min-height: 360px;
+    }
+    .gallery-stage img {
+      max-width: 100%; max-height: 460px; object-fit: contain;
+      border-radius: 8px; background: #FFFFFF; display: block;
+    }
+    .gallery-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(36, 22, 14, 0.85); color: #FFFFFF; border: none;
+      width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-nav:hover { background: var(--cognac); }
+    .gallery-prev { left: 16px; }
+    .gallery-next { right: 16px; }
+
+    .gallery-caption {
+      margin-top: 0.75rem; display: flex; justify-content: space-between;
+      align-items: center; font-size: 0.88rem; color: var(--taupe); font-weight: 600;
     }
 
-    .footer-banner h2 {
-      color: #FFFFFF;
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
+    .thumb-strip {
+      display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.9rem;
     }
-
-    .footer-banner p {
-      color: #F8EFE6;
-      max-width: 520px;
-      margin: 0 auto 2rem;
+    .thumb-pill {
+      padding: 0.42rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border-warm); background: var(--bg-card);
+      color: var(--espresso); font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
+    .thumb-pill.active { background: var(--cognac); color: #FFFFFF; border-color: var(--cognac); }
 
-    .footer-btns {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .insights-panel {
+      margin-top: 1.5rem; background: var(--bg-card);
+      border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.35rem 1.5rem;
     }
-
-    .btn-white {
-      background: #FFFFFF;
-      color: var(--espresso);
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .btn-white-outline {
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      color: #FFFFFF;
-      padding: 0.8rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
+    .insights-panel h3 { font-size: 1.15rem; margin-bottom: 0.65rem; color: var(--espresso); }
+    .insights-panel ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.93rem; color: var(--taupe); }
+    .modal-footer {
+      padding: 1.1rem 1.75rem; background: var(--bg-card);
+      border-top: 1px solid var(--border-warm);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
     }
 
     @media (max-width: 960px) {
-      .process-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .step-card:not(:last-child)::after {
-        display: none;
-      }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-card:not(:last-child)::after { display: none; }
     }
 
     @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .metrics-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .nav-links {
-        display: none;
-      }
+      .hero { grid-template-columns: 1fr; }
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -711,7 +396,7 @@
       </div>
     </div>
 
-    <!-- Dashboard-Style Horizontal KPI Bar -->
+    <!-- Horizontal KPI Bar -->
     <div class="metrics-bar">
       <div class="metric-item">
         <strong>1.26M+</strong>
@@ -774,12 +459,14 @@
 
       <div class="projects-grid">
 
-        <article class="project-card" data-category="powerbi excel">
+        <!-- Amazon Project Card -->
+        <article class="project-card" data-category="powerbi excel" onclick="openModal('amazon')">
           <div class="thumb-box">
             <img
               src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
               alt="Amazon Product Analysis Power BI Dashboard"
             />
+            <span class="thumb-hint">Click to view dashboard &amp; insights</span>
           </div>
           <div class="project-body">
             <span class="project-tag">Excel &bull; Power Query &bull; Power BI</span>
@@ -788,18 +475,20 @@
               Analyzed 1,351 Amazon products across categories, ratings (4.1 avg), and discounts (47.7% avg)—using Excel for cleaning and pivot analysis, and Power BI for the interactive dashboard.
             </p>
             <div class="project-actions">
-              <a href="https://github.com/mahima-akle/Amazon-Product-Analysis" target="_blank" class="card-btn card-btn-fill">GitHub Repo</a>
-              <a href="https://github.com/mahima-akle/Amazon-Product-Analysis/blob/main/Power%20BI/Amazon-Product-Analysis_documentation.pdf" target="_blank" class="card-btn card-btn-outline">Documentation PDF</a>
+              <button type="button" class="card-btn card-btn-fill" onclick="event.stopPropagation(); openModal('amazon')">View Dashboard &amp; Insights</button>
+              <a href="https://github.com/mahima-akle/Amazon-Product-Analysis" target="_blank" class="card-btn card-btn-outline" onclick="event.stopPropagation()">GitHub Repo</a>
             </div>
           </div>
         </article>
 
-        <article class="project-card" data-category="powerbi sql-python">
+        <!-- Banking Project Card -->
+        <article class="project-card" data-category="powerbi sql-python" onclick="openModal('banking')">
           <div class="thumb-box">
             <div class="banking-cover">
               <strong>$5.00 Billion</strong>
               <span>1.26M+ Banking Records &bull; 7 Relational Tables</span>
             </div>
+            <span class="thumb-hint">Click to view 6 pages &amp; insights</span>
           </div>
           <div class="project-body">
             <span class="project-tag">PostgreSQL &bull; Python &bull; Power BI</span>
@@ -808,8 +497,8 @@
               End-to-end relational analytics across 7 banking tables using 9 PostgreSQL scripts, Python EDA in Google Colab, and a 6-page interactive Power BI dashboard.
             </p>
             <div class="project-actions">
-              <a href="https://github.com/mahima-akle/Banking-Analytics" target="_blank" class="card-btn card-btn-fill">GitHub Repo</a>
-              <a href="https://github.com/mahima-akle/Banking-Analytics/tree/main/SQL" target="_blank" class="card-btn card-btn-outline">SQL Scripts</a>
+              <button type="button" class="card-btn card-btn-fill" onclick="event.stopPropagation(); openModal('banking')">View Dashboards &amp; Insights</button>
+              <a href="https://github.com/mahima-akle/Banking-Analytics" target="_blank" class="card-btn card-btn-outline" onclick="event.stopPropagation()">GitHub Repo</a>
             </div>
           </div>
         </article>
@@ -864,27 +553,187 @@
 
   </main>
 
-  <!-- Project Filter Script -->
+  <!-- Interactive Case Study Modal -->
+  <div class="modal-overlay" id="caseModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="section-tag" id="modalTag">Case Study</span>
+          <h2 id="modalTitle">Project Title</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="gallery-stage">
+          <button class="gallery-nav gallery-prev" id="prevBtn" onclick="changeSlide(-1)">&#8249;</button>
+          <img id="modalImg" src="" alt="Dashboard Screenshot" />
+          <button class="gallery-nav gallery-next" id="nextBtn" onclick="changeSlide(1)">&#8250;</button>
+        </div>
+        <div class="gallery-caption">
+          <span id="slideTitle">Overview</span>
+          <span id="slideCounter">1 / 1</span>
+        </div>
+        <div class="thumb-strip" id="thumbStrip"></div>
+
+        <div class="insights-panel">
+          <h3>Key Insights Discovered</h3>
+          <ul id="modalInsights"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modalRepoLink" href="#" target="_blank" class="btn btn-primary" style="padding: 0.65rem 1.25rem; font-size: 0.88rem;">Open GitHub Repository</a>
+        <a id="modalDocLink" href="#" target="_blank" class="btn btn-outline" style="padding: 0.65rem 1.25rem; font-size: 0.88rem;">View Documentation / SQL</a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // Filter tabs
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.getAttribute('data-filter');
         projectCards.forEach(card => {
           const categories = card.getAttribute('data-category');
-          if (filter === 'all' || categories.includes(filter)) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+          card.classList.toggle('hidden', filter !== 'all' && !categories.includes(filter));
         });
       });
     });
+
+    // Project Case Study Data
+    const projectsData = {
+      amazon: {
+        tag: "Excel • Power Query • Power BI",
+        title: "Amazon Product Analysis Dashboard",
+        repo: "https://github.com/mahima-akle/Amazon-Product-Analysis",
+        doc: "https://github.com/mahima-akle/Amazon-Product-Analysis/blob/main/Power%20BI/Amazon-Product-Analysis_documentation.pdf",
+        docLabel: "View Documentation PDF",
+        slides: [
+          {
+            label: "Full Dashboard",
+            src: "https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png",
+            insights: [
+              "Evaluated 1,351 Amazon products with 26,766,377 total customer ratings.",
+              "Average customer rating stands at 4.1 stars across products, indicating strong baseline satisfaction.",
+              "Average discount offered is 47.7% with an average selling price of ₹3,125 (spanning ₹39 to ₹77,990).",
+              "Interactive slicers allow dynamic filtering by Main Category, Sub Category, Rating, and Discount %."
+            ]
+          }
+        ]
+      },
+      banking: {
+        tag: "PostgreSQL • Python • Power BI",
+        title: "Enterprise Banking Analytics (6-Page Report)",
+        repo: "https://github.com/mahima-akle/Banking-Analytics",
+        doc: "https://github.com/mahima-akle/Banking-Analytics/tree/main/SQL",
+        docLabel: "View SQL Scripts",
+        // Update filenames below if your Banking-Analytics repo uses different image names
+        slides: [
+          {
+            label: "Page 1: Executive Overview",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_1_Overview.png",
+            insights: [
+              "Analyzed 1.26M+ records across 7 relational banking tables totaling $5.00 Billion in transaction value.",
+              "2024 was the peak transaction year, with August emerging as the highest-volume month.",
+              "Combines PostgreSQL multi-table joins, Python EDA, and Power BI DAX measures."
+            ]
+          },
+          {
+            label: "Page 2: Customer Analytics",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_2_Customers.png",
+            insights: [
+              "Segments customer distribution and account engagement across regions and demographics.",
+              "Highlights high-value customer tiers driving the largest share of banking activity."
+            ]
+          },
+          {
+            label: "Page 3: Transaction Trends",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_3_Transactions.png",
+            insights: [
+              "Tracks transaction volume, seasonal spikes, and peak month patterns (August).",
+              "Breaks down transaction types and channel usage for operational insights."
+            ]
+          },
+          {
+            label: "Page 4: Loan Portfolio",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_4_Loans.png",
+            insights: [
+              "Compares loan disbursements, repayment behavior, and interest-rate exposure.",
+              "Surfaces loan categories with the highest demand and portfolio contribution."
+            ]
+          },
+          {
+            label: "Page 5: Branch Performance",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_5_Branches.png",
+            insights: [
+              "Ranks branches by total transaction value, customer count, and account growth.",
+              "Identifies top-performing branches versus locations with room for growth."
+            ]
+          },
+          {
+            label: "Page 6: Risk & Summary",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_6_Risk.png",
+            insights: [
+              "Summarizes key portfolio anomalies, high-value outliers, and actionable recommendations.",
+              "Provides an executive wrap-up linking SQL findings directly to Power BI visuals."
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentProject = null;
+    let currentSlide = 0;
+
+    function openModal(key) {
+      currentProject = projectsData[key];
+      currentSlide = 0;
+      document.getElementById('modalTag').textContent = currentProject.tag;
+      document.getElementById('modalTitle').textContent = currentProject.title;
+      document.getElementById('modalRepoLink').href = currentProject.repo;
+      const docLink = document.getElementById('modalDocLink');
+      docLink.href = currentProject.doc;
+      docLink.textContent = currentProject.docLabel;
+      renderSlide();
+      document.getElementById('caseModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('caseModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(dir) {
+      if (!currentProject) return;
+      const total = currentProject.slides.length;
+      currentSlide = (currentSlide + dir + total) % total;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const slide = currentProject.slides[currentSlide];
+      const total = currentProject.slides.length;
+      document.getElementById('modalImg').src = slide.src;
+      document.getElementById('slideTitle').textContent = slide.label;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${total}`;
+
+      document.getElementById('prevBtn').style.display = total > 1 ? 'flex' : 'none';
+      document.getElementById('nextBtn').style.display = total > 1 ? 'flex' : 'none';
+
+      const insightsEl = document.getElementById('modalInsights');
+      insightsEl.innerHTML = slide.insights.map(text => `<li>${text}</li>`).join('');
+
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = total > 1
+        ? currentProject.slides.map((s, idx) =>
+            `<button class="thumb-pill ${idx === currentSlide ? 'active' : ''}" onclick="currentSlide=${idx}; renderSlide();">${s.label}</button>`
+          ).join('')
+        : '';
+    }
   </script>
 
 </body>
