@@ -640,4 +640,83 @@
             ]
           },
           {
-            label: "Loans & Credit Risk
+            label: "Loans & Credit Risk",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_4_Loans%20%26%20Credit%20Risk.png",
+            insights: [
+              "Analyzes loan portfolio distribution, exposure, and credit risk indicators.",
+              "Surfaces high-demand loan categories and areas requiring closer risk monitoring."
+            ]
+          },
+          {
+            label: "Merchants & Branches",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_5_Merchants%20%26%20Branches.png",
+            insights: [
+              "Compares merchant activity alongside branch-level transaction performance.",
+              "Identifies top-performing branches and merchants driving portfolio volume."
+            ]
+          },
+          {
+            label: "Cards & Accounts",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_6_Cards%20%26%20Accounts.png",
+            insights: [
+              "Examines card distribution, account-wise usage, and overall card engagement.",
+              "Connects cardholder activity back to broader customer and account trends."
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentProject = null;
+    let currentSlide = 0;
+
+    function openModal(key) {
+      currentProject = projectsData[key];
+      currentSlide = 0;
+      document.getElementById('modalTag').textContent = currentProject.tag;
+      document.getElementById('modalTitle').textContent = currentProject.title;
+      document.getElementById('modalRepoLink').href = currentProject.repo;
+      const docLink = document.getElementById('modalDocLink');
+      docLink.href = currentProject.doc;
+      docLink.textContent = currentProject.docLabel;
+      renderSlide();
+      document.getElementById('caseModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('caseModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(dir) {
+      if (!currentProject) return;
+      const total = currentProject.slides.length;
+      currentSlide = (currentSlide + dir + total) % total;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const slide = currentProject.slides[currentSlide];
+      const total = currentProject.slides.length;
+      document.getElementById('modalImg').src = slide.src;
+      document.getElementById('slideTitle').textContent = slide.label;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${total}`;
+
+      document.getElementById('prevBtn').style.display = total > 1 ? 'flex' : 'none';
+      document.getElementById('nextBtn').style.display = total > 1 ? 'flex' : 'none';
+
+      const insightsEl = document.getElementById('modalInsights');
+      insightsEl.innerHTML = slide.insights.map(text => `<li>${text}</li>`).join('');
+
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = total > 1
+        ? currentProject.slides.map((s, idx) =>
+            `<button class="thumb-pill ${idx === currentSlide ? 'active' : ''}" onclick="currentSlide=${idx}; renderSlide();">${s.label}</button>`
+          ).join('')
+        : '';
+    }
+  </script>
+
+</body>
+</html>
