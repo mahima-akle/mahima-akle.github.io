@@ -624,117 +624,70 @@
           }
         ]
       },
-      banking: {
+     banking: {
         tag: "PostgreSQL • Python • Power BI",
-        title: "Enterprise Banking Analytics (6-Page Report)",
+        title: "Enterprise Banking Analytics (7-Page Report)",
         repo: "https://github.com/mahima-akle/Banking-Analytics",
         doc: "https://github.com/mahima-akle/Banking-Analytics/tree/main/SQL",
         docLabel: "View SQL Scripts",
-        // Update filenames below if your Banking-Analytics repo uses different image names
         slides: [
           {
-            label: "Page 1: Executive Overview",
-            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_1_Overview.png",
+            label: "Home",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_0_Home.png",
             insights: [
-              "Analyzed 1.26M+ records across 7 relational banking tables totaling $5.00 Billion in transaction value.",
-              "2024 was the peak transaction year, with August emerging as the highest-volume month.",
-              "Combines PostgreSQL multi-table joins, Python EDA, and Power BI DAX measures."
+              "Interactive landing page designed for executive navigation across all 6 analytical sections.",
+              "Built on 1.26M+ banking records across 7 relational tables totaling $5.00 Billion in transaction value.",
+              "Combines PostgreSQL data exploration, Python EDA, and Power BI reporting into a cohesive workflow."
             ]
           },
           {
-            label: "Page 2: Customer Analytics",
-            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_2_Customers.png",
+            label: "Overview",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_1_Overview.png",
             insights: [
-              "Segments customer distribution and account engagement across regions and demographics.",
+              "Summarizes core banking KPIs and overall portfolio performance at a glance.",
+              "2024 was the peak transaction year, with August emerging as the highest-volume month.",
+              "Connects high-level metrics directly to detailed section pages for quick drill-downs."
+            ]
+          },
+          {
+            label: "Customers & Accounts",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_2_Customers%20%26%20Accounts.png",
+            insights: [
+              "Breaks down customer profiles, demographics, and account distribution across segments.",
               "Highlights high-value customer tiers driving the largest share of banking activity."
             ]
           },
           {
-            label: "Page 3: Transaction Trends",
+            label: "Transactions",
             src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_3_Transactions.png",
             insights: [
-              "Tracks transaction volume, seasonal spikes, and peak month patterns (August).",
-              "Breaks down transaction types and channel usage for operational insights."
+              "Tracks transaction values, volumes, and seasonal trends across months and years.",
+              "Pinpoints peak transaction periods and dominant payment patterns."
             ]
           },
           {
-            label: "Page 4: Loan Portfolio",
-            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_4_Loans.png",
+            label: "Loans & Credit Risk",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_4_Loans%20%26%20Credit%20Risk.png",
             insights: [
-              "Compares loan disbursements, repayment behavior, and interest-rate exposure.",
-              "Surfaces loan categories with the highest demand and portfolio contribution."
+              "Analyzes loan portfolio distribution, exposure, and credit risk indicators.",
+              "Surfaces high-demand loan categories and areas requiring closer risk monitoring."
             ]
           },
           {
-            label: "Page 5: Branch Performance",
-            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_5_Branches.png",
+            label: "Merchants & Branches",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_5_Merchants%20%26%20Branches.png",
             insights: [
-              "Ranks branches by total transaction value, customer count, and account growth.",
-              "Identifies top-performing branches versus locations with room for growth."
+              "Compares merchant activity alongside branch-level transaction performance.",
+              "Identifies top-performing branches and merchants driving portfolio volume."
             ]
           },
           {
-            label: "Page 6: Risk & Summary",
-            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_6_Risk.png",
+            label: "Cards & Accounts",
+            src: "https://raw.githubusercontent.com/mahima-akle/Banking-Analytics/main/Power%20BI/Page_6_Cards%20%26%20Accounts.png",
             insights: [
-              "Summarizes key portfolio anomalies, high-value outliers, and actionable recommendations.",
-              "Provides an executive wrap-up linking SQL findings directly to Power BI visuals."
+              "Examines card distribution, account-wise usage, and overall card engagement.",
+              "Connects cardholder activity back to broader customer and account trends."
             ]
           }
         ]
       }
-    };
-
-    let currentProject = null;
-    let currentSlide = 0;
-
-    function openModal(key) {
-      currentProject = projectsData[key];
-      currentSlide = 0;
-      document.getElementById('modalTag').textContent = currentProject.tag;
-      document.getElementById('modalTitle').textContent = currentProject.title;
-      document.getElementById('modalRepoLink').href = currentProject.repo;
-      const docLink = document.getElementById('modalDocLink');
-      docLink.href = currentProject.doc;
-      docLink.textContent = currentProject.docLabel;
-      renderSlide();
-      document.getElementById('caseModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('caseModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function changeSlide(dir) {
-      if (!currentProject) return;
-      const total = currentProject.slides.length;
-      currentSlide = (currentSlide + dir + total) % total;
-      renderSlide();
-    }
-
-    function renderSlide() {
-      const slide = currentProject.slides[currentSlide];
-      const total = currentProject.slides.length;
-      document.getElementById('modalImg').src = slide.src;
-      document.getElementById('slideTitle').textContent = slide.label;
-      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${total}`;
-
-      document.getElementById('prevBtn').style.display = total > 1 ? 'flex' : 'none';
-      document.getElementById('nextBtn').style.display = total > 1 ? 'flex' : 'none';
-
-      const insightsEl = document.getElementById('modalInsights');
-      insightsEl.innerHTML = slide.insights.map(text => `<li>${text}</li>`).join('');
-
-      const strip = document.getElementById('thumbStrip');
-      strip.innerHTML = total > 1
-        ? currentProject.slides.map((s, idx) =>
-            `<button class="thumb-pill ${idx === currentSlide ? 'active' : ''}" onclick="currentSlide=${idx}; renderSlide();">${s.label}</button>`
-          ).join('')
-        : '';
-    }
-  </script>
-
-</body>
-</html>
