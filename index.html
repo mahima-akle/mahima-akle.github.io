@@ -221,4 +221,19 @@
     .card-btn {
       flex: 1; text-align: center; padding: 0.68rem 1rem; border-radius: 8px;
       font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: all 0.2s;
-      border: none; cursor: pointer
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+    }
+    .card-btn-fill { background: var(--cognac); color: #FFFFFF; }
+    .card-btn-fill:hover { background: var(--cognac-hover); }
+    .card-btn-outline { border: 1px solid var(--border-warm); color: var(--espresso); background: var(--bg-cream); }
+    .card-btn-outline:hover { border-color: var(--cognac); color: var(--cognac); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.15rem; position: relative; }
+    .step-card { background: var(--bg-sand); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.35rem; position: relative; }
+    .step-card:not(:last-child)::after {
+      content: "→"; position: absolute; top: 50%; right: -0.9rem; transform: translateY(-50%);
+      color: var(--cognac); font-weight: 700; font-size: 1.1rem; z-index: 2;
+    }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cognac); font-weight: 700; margin-bottom: 0.45rem; display: block; }
+    .step-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--espresso); }
+    .step
