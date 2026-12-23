@@ -173,6 +173,7 @@
     .filter-btn.active { background: var(--cognac); color: #FFFFFF; border-color: var(--cognac); }
 
     .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
     .skill-box { background: var(--bg-sand); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s; }
     .skill-box:hover { transform: translateY(-3px); border-color: var(--amber); }
     .skill-box h3 { font-size: 1.12rem; margin-bottom: 0.4rem; color: var(--espresso); }
@@ -323,6 +324,7 @@
 
     @media (max-width: 960px) {
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .certs-grid { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
       .step-card:not(:last-child)::after { display: none; }
     }
@@ -344,6 +346,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#projects">Case Studies</a></li>
         <li><a href="#process">Workflow</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -425,6 +428,41 @@
         <div class="skill-box">
           <h3>Microsoft Excel</h3>
           <p>Data cleaning, formulas, pivot tables, pivot charts, and summary reporting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="section-head">
+        <span class="section-tag">Credentials &amp; Verification</span>
+        <h2>Certificates &amp; Courses</h2>
+      </div>
+      <div class="certs-grid">
+        <div class="skill-box" style="background: var(--bg-card); display: flex; flex-direction: column;">
+          <span class="project-tag" style="margin-bottom: 0.35rem;">Oct 2023</span>
+          <h3>Advanced Data Analytics</h3>
+          <p style="margin-bottom: 1rem;">Centre for Research and Industrial Staff Performance (CRISP)</p>
+          <div style="margin-top: auto;">
+            <a href="certificates/Advanced%20Data%20Analytics.jpeg" target="_blank" class="card-btn card-btn-fill" style="display: inline-block; width: 100%;">View Certificate</a>
+          </div>
+        </div>
+
+        <div class="skill-box" style="background: var(--bg-card); display: flex; flex-direction: column;">
+          <span class="project-tag" style="margin-bottom: 0.35rem;">Oct 2024</span>
+          <h3>30 Days Power BI Micro Course</h3>
+          <p style="margin-bottom: 1rem;">Skill Course E-Learning</p>
+          <div style="margin-top: auto;">
+            <a href="certificates/30%20Days%20Power%20BI%20Micro%20Course.jpeg" target="_blank" class="card-btn card-btn-fill" style="display: inline-block; width: 100%;">View Certificate</a>
+          </div>
+        </div>
+
+        <div class="skill-box" style="background: var(--bg-card); display: flex; flex-direction: column;">
+          <span class="project-tag" style="margin-bottom: 0.35rem;">Sep 2024</span>
+          <h3>Data Visualization</h3>
+          <p style="margin-bottom: 1rem;">Anudip Foundation</p>
+          <div style="margin-top: auto;">
+            <a href="certificates/Data%20Visualization.jpeg" target="_blank" class="card-btn card-btn-fill" style="display: inline-block; width: 100%;">View Certificate</a>
+          </div>
         </div>
       </div>
     </section>
