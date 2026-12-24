@@ -62,8 +62,6 @@
     .nav-links a { text-decoration: none; color: var(--taupe); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--cognac); }
 
-    .nav-actions { display: flex; gap: 0.65rem; align-items: center; }
-
     .btn-resume {
       background: var(--cognac);
       color: #FFFFFF;
@@ -109,10 +107,10 @@
     .btn-outline { border: 1.5px solid var(--border-warm); color: var(--espresso); background: transparent; }
     .btn-outline:hover { border-color: var(--cognac); color: var(--cognac); }
 
-    .portrait-wrap { position: relative; display: flex; justify-content: center; padding: 0.5rem 1rem 1rem; }
+    .portrait-wrap { display: flex; justify-content: center; }
     .portrait-frame {
       width: 100%;
-      max-width: 375px;
+      max-width: 365px;
       aspect-ratio: 4 / 5;
       background: var(--bg-sand);
       border: 1px solid var(--border-warm);
@@ -122,30 +120,12 @@
     }
     .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-    .floating-badge {
-      position: absolute; bottom: 18px; left: 0;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border: 1px solid var(--border-warm); border-radius: 12px;
-      padding: 0.75rem 1.15rem; box-shadow: 0 12px 28px rgba(36, 22, 14, 0.12);
-    }
-    .floating-badge small { display: block; font-size: 0.68rem; color: var(--taupe-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-    .floating-badge strong { font-size: 0.94rem; color: var(--cognac); }
-
-    .floating-stat {
-      position: absolute; top: 24px; right: 0;
-      background: var(--espresso); color: #FFFFFF;
-      border-radius: 12px; padding: 0.7rem 1.05rem;
-      box-shadow: 0 14px 28px rgba(36, 22, 14, 0.18); text-align: center;
-    }
-    .floating-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #F2D2A9; line-height: 1.1; }
-    .floating-stat span { font-size: 0.68rem; color: #F2EBE1; text-transform: uppercase; letter-spacing: 0.06em; }
-
     .metrics-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
       border-radius: 18px;
       padding: 1.5rem 2rem;
-      margin: 1rem 0 2.5rem;
+      margin: 1rem 0 2rem;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1.5rem;
@@ -156,21 +136,10 @@
     .metric-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--espresso); line-height: 1.15; }
     .metric-item span { font-size: 0.82rem; color: var(--taupe-light); font-weight: 500; }
 
-    section { padding: 4rem 0; }
-    .section-head-flex { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 2.25rem; }
-    .section-head { margin-bottom: 2.25rem; }
+    section { padding: 3.75rem 0; }
+    .section-head { margin-bottom: 2rem; }
     .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cognac); font-weight: 700; display: block; margin-bottom: 0.4rem; }
-    .section-head h2, .section-head-flex h2 { font-size: 2.15rem; color: var(--espresso); }
-
-    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 0.5rem 1.15rem; border-radius: 999px;
-      border: 1px solid var(--border-warm); background: var(--bg-sand);
-      color: var(--espresso); font-family: 'Inter', sans-serif;
-      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
-    }
-    .filter-btn:hover { border-color: var(--cognac); color: var(--cognac); }
-    .filter-btn.active { background: var(--cognac); color: #FFFFFF; border-color: var(--cognac); }
+    .section-head h2 { font-size: 2.15rem; color: var(--espresso); }
 
     .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
     .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -187,21 +156,13 @@
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
       cursor: pointer;
     }
-    .project-card.hidden { display: none; }
     .project-card:hover { transform: translateY(-5px); border-color: var(--cognac); box-shadow: 0 14px 32px rgba(36, 22, 14, 0.1); }
 
     .thumb-box {
       background: var(--bg-sand); border-bottom: 1px solid var(--border-warm);
       padding: 1rem; height: 240px; display: flex; align-items: center; justify-content: center;
-      position: relative;
     }
     .thumb-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; background: #FFFFFF; }
-    .thumb-hint {
-      position: absolute; bottom: 14px; right: 14px;
-      background: rgba(36, 22, 14, 0.82); color: #FAF7F2;
-      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px;
-      opacity: 0.92;
-    }
 
     .banking-cover {
       width: 100%; height: 100%; border-radius: 12px;
@@ -228,19 +189,9 @@
     .card-btn-outline { border: 1px solid var(--border-warm); color: var(--espresso); background: var(--bg-cream); }
     .card-btn-outline:hover { border-color: var(--cognac); color: var(--cognac); }
 
-    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.15rem; position: relative; }
-    .step-card { background: var(--bg-sand); border: 1px solid var(--border-warm); border-radius: 14px; padding: 1.35rem; position: relative; }
-    .step-card:not(:last-child)::after {
-      content: "→"; position: absolute; top: 50%; right: -0.9rem; transform: translateY(-50%);
-      color: var(--cognac); font-weight: 700; font-size: 1.1rem; z-index: 2;
-    }
-    .step-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cognac); font-weight: 700; margin-bottom: 0.45rem; display: block; }
-    .step-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--espresso); }
-    .step-card p { font-size: 0.84rem; color: var(--taupe); }
-
     .footer-banner {
       background: var(--cognac); color: #FFFFFF;
-      border-radius: 22px; padding: 3.5rem 2rem; text-align: center; margin-bottom: 3rem;
+      border-radius: 22px; padding: 3.5rem 2rem; text-align: center; margin: 1.5rem 0 3rem;
     }
     .footer-banner h2 { color: #FFFFFF; font-size: 2rem; margin-bottom: 0.75rem; }
     .footer-banner p { color: #F8EFE6; max-width: 520px; margin: 0 auto 2rem; }
@@ -325,8 +276,6 @@
     @media (max-width: 960px) {
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       .certs-grid { grid-template-columns: 1fr; }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .step-card:not(:last-child)::after { display: none; }
     }
 
     @media (max-width: 860px) {
@@ -347,14 +296,10 @@
       <ul class="nav-links">
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#projects">Case Studies</a></li>
-        <li><a href="#process">Workflow</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <a href="Mahima_Akle_Resume.pdf" download="Mahima_Akle_Resume.pdf" class="btn-resume">Download Resume</a>
-        <a href="https://www.linkedin.com/in/mahima-akle-5b6b59365" target="_blank" class="btn btn-outline" style="padding: 0.55rem 1.1rem; font-size: 0.88rem;">LinkedIn</a>
-      </div>
+      <a href="Mahima_Akle_Resume.pdf" download="Mahima_Akle_Resume.pdf" class="btn-resume">Download Resume</a>
     </div>
   </header>
 
@@ -374,16 +319,8 @@
       </div>
 
       <div class="portrait-wrap">
-        <div class="floating-stat">
-          <strong>1.26M+</strong>
-          <span>Records Analyzed</span>
-        </div>
         <div class="portrait-frame">
           <img src="profile.jpeg" alt="Mahima Akle - Data Analyst" />
-        </div>
-        <div class="floating-badge">
-          <small>Core Focus</small>
-          <strong>SQL &bull; Python &bull; Power BI</strong>
         </div>
       </div>
     </div>
@@ -468,28 +405,19 @@
     </section>
 
     <section id="projects">
-      <div class="section-head-flex">
-        <div>
-          <span class="section-tag">Selected Work</span>
-          <h2>Featured Data Projects</h2>
-        </div>
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="powerbi">Power BI</button>
-          <button class="filter-btn" data-filter="sql-python">SQL &amp; Python</button>
-          <button class="filter-btn" data-filter="excel">Excel</button>
-        </div>
+      <div class="section-head">
+        <span class="section-tag">Selected Work</span>
+        <h2>Featured Data Projects</h2>
       </div>
 
       <div class="projects-grid">
 
-        <article class="project-card" data-category="powerbi excel" onclick="openModal('amazon')">
+        <article class="project-card" onclick="openModal('amazon')">
           <div class="thumb-box">
             <img
               src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
               alt="Amazon Product Analysis Power BI Dashboard"
             />
-            <span class="thumb-hint">Click to view dashboard &amp; insights</span>
           </div>
           <div class="project-body">
             <span class="project-tag">Excel &bull; Power Query &bull; Power BI</span>
@@ -504,13 +432,12 @@
           </div>
         </article>
 
-        <article class="project-card" data-category="powerbi sql-python" onclick="openModal('banking')">
+        <article class="project-card" onclick="openModal('banking')">
           <div class="thumb-box">
             <div class="banking-cover">
               <strong>$5.00 Billion</strong>
               <span>1.26M+ Banking Records &bull; 7 Relational Tables</span>
             </div>
-            <span class="thumb-hint">Click to view 7 pages &amp; insights</span>
           </div>
           <div class="project-body">
             <span class="project-tag">PostgreSQL &bull; Python &bull; Power BI</span>
@@ -525,40 +452,6 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="section-head">
-        <span class="section-tag">How I Work</span>
-        <h2>Data Analytics Process</h2>
-      </div>
-      <div class="process-grid">
-        <div class="step-card">
-          <span class="step-num">01</span>
-          <h3>Data Gathering</h3>
-          <p>Collecting structured CSVs and multi-table relational datasets for analysis.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">02</span>
-          <h3>Cleaning &amp; Prep</h3>
-          <p>Handling duplicates, blanks, and formatting in Excel and Power Query.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">03</span>
-          <h3>Exploratory Analysis</h3>
-          <p>Uncovering patterns and trends using PostgreSQL and Python (Pandas).</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">04</span>
-          <h3>Modeling &amp; KPIs</h3>
-          <p>Structuring pivot summaries and building core performance metrics.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">05</span>
-          <h3>Dashboarding</h3>
-          <p>Delivering interactive, executive-ready Power BI dashboards and reports.</p>
-        </div>
       </div>
     </section>
 
@@ -607,20 +500,6 @@
   </div>
 
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
-          const categories = card.getAttribute('data-category');
-          card.classList.toggle('hidden', filter !== 'all' && !categories.includes(filter));
-        });
-      });
-    });
-
     const projectsData = {
       amazon: {
         tag: "Excel • Power Query • Power BI",
