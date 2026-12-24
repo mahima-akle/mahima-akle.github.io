@@ -52,6 +52,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .brand { text-decoration: none; display: flex; flex-direction: column; }
@@ -61,6 +62,21 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { text-decoration: none; color: var(--taupe); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--cognac); }
+
+    .nav-actions { display: flex; gap: 0.65rem; align-items: center; }
+
+    .btn-nav-outline {
+      border: 1.5px solid var(--border-warm);
+      color: var(--espresso);
+      background: transparent;
+      padding: 0.56rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-nav-outline:hover { border-color: var(--cognac); color: var(--cognac); }
 
     .btn-resume {
       background: var(--cognac);
@@ -162,16 +178,15 @@
       background: var(--bg-sand); border-bottom: 1px solid var(--border-warm);
       padding: 1rem; height: 240px; display: flex; align-items: center; justify-content: center;
     }
-    .thumb-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; background: #FFFFFF; }
 
-    .banking-cover {
+    .project-cover {
       width: 100%; height: 100%; border-radius: 12px;
       background: linear-gradient(135deg, #24160E 0%, #543422 65%, #965732 100%);
       color: #FFFFFF; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center; padding: 1.5rem;
     }
-    .banking-cover strong { font-family: 'Playfair Display', serif; font-size: 2.3rem; color: #F2D2A9; }
-    .banking-cover span { font-size: 0.88rem; color: #F2EBE1; margin-top: 0.3rem; }
+    .project-cover strong { font-family: 'Playfair Display', serif; font-size: 2.3rem; color: #F2D2A9; }
+    .project-cover span { font-size: 0.88rem; color: #F2EBE1; margin-top: 0.3rem; }
 
     .project-body { padding: 1.65rem; flex: 1; display: flex; flex-direction: column; }
     .project-tag { font-size: 0.78rem; font-weight: 600; color: var(--cognac); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
@@ -305,7 +320,10 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="Mahima_Akle_Resume.pdf" download="Mahima_Akle_Resume.pdf" class="btn-resume">Download Resume</a>
+      <div class="nav-actions">
+        <a href="#projects" class="btn-nav-outline">Dashboards</a>
+        <a href="Mahima_Akle_Resume.pdf" download="Mahima_Akle_Resume.pdf" class="btn-resume">Download Resume</a>
+      </div>
     </div>
   </header>
 
@@ -420,10 +438,10 @@
 
         <article class="project-card" onclick="openModal('amazon')">
           <div class="thumb-box">
-            <img
-              src="https://raw.githubusercontent.com/mahima-akle/Amazon-Product-Analysis/main/Power%20BI/Dashboard_Preview.png"
-              alt="Amazon Product Analysis Power BI Dashboard"
-            />
+            <div class="project-cover">
+              <strong>1,351 Products</strong>
+              <span>4.1 Avg Rating &bull; 47.7% Avg Discount</span>
+            </div>
           </div>
           <div class="project-body">
             <span class="project-tag">Excel &bull; Power Query &bull; Power BI</span>
@@ -432,7 +450,7 @@
               Analyzed 1,351 Amazon products across categories, ratings (4.1 avg), and discounts (47.7% avg)—using Excel for cleaning and pivot analysis, and Power BI for the interactive dashboard.
             </p>
             <div class="project-actions">
-              <button type="button" class="card-btn card-btn-fill" onclick="event.stopPropagation(); openModal('amazon')">View Dashboard &amp; Insights</button>
+              <button type="button" class="card-btn card-btn-fill" onclick="event.stopPropagation(); openModal('amazon')">View Dashboards &amp; Insights</button>
               <a href="https://github.com/mahima-akle/Amazon-Product-Analysis" target="_blank" class="card-btn card-btn-outline" onclick="event.stopPropagation()">GitHub Repo</a>
             </div>
           </div>
@@ -440,7 +458,7 @@
 
         <article class="project-card" onclick="openModal('banking')">
           <div class="thumb-box">
-            <div class="banking-cover">
+            <div class="project-cover">
               <strong>$5.00 Billion</strong>
               <span>1.26M+ Banking Records &bull; 7 Relational Tables</span>
             </div>
@@ -487,9 +505,9 @@
       </div>
       <div class="modal-body">
         <div class="gallery-stage">
-          <button class="gallery-nav gallery-prev" id="prevBtn" onclick="changeSlide(-1)">&#8249;</button>
+          <button class="gallery-nav gallery-prev" id="prevBtn" onclick="changeSlide(-1)" aria-label="Previous slide">&#8249;</button>
           <img id="modalImg" src="" alt="Dashboard Screenshot" />
-          <button class="gallery-nav gallery-next" id="nextBtn" onclick="changeSlide(1)">&#8250;</button>
+          <button class="gallery-nav gallery-next" id="nextBtn" onclick="changeSlide(1)" aria-label="Next slide">&#8250;</button>
         </div>
         <div class="gallery-caption">
           <span id="slideTitle">Overview</span>
@@ -620,6 +638,12 @@
       document.getElementById('caseModal').classList.remove('open');
       document.body.style.overflow = '';
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('caseModal').classList.contains('open')) {
+        closeModal();
+      }
+    });
 
     function changeSlide(dir) {
       if (!currentProject) return;
